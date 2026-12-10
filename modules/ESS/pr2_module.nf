@@ -9,7 +9,7 @@
 process ESS_GET_PR2_DATA {
 
     tag "Downloading PR2 ${params.pr2?.version ?: '5.1.1'}"
-    label 'process_long'
+    label 'ess_process_long'
 
     publishDir "${params.outdir}/ess/downloaded_data", mode: params.publish_dir_mode
 

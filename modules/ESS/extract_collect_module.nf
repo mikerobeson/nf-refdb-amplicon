@@ -7,7 +7,7 @@
  */
 
 process ESS_EXTRACT_FROM_COLLECTION {
-    label 'process_low'
+    label 'ess_process_low'
     tag "Extracting artifacts from collection"
     conda params.qiime_conda_env
 
