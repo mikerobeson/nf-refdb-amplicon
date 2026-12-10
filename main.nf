@@ -74,7 +74,6 @@ workflow {
 
             SSU Parameters:
                 --ssu.databases             Databases to build (comma-separated) [default: ${params.ssu.databases}]
-                                            Available: silva, rdp, gtdb
                 --build_full_classifier     Build full-length classifier [default: ${params.build_full_classifier}]
                 --build_amplicon_classifier Build amplicon classifier [default: ${params.build_amplicon_classifier}]
 
@@ -120,17 +119,23 @@ workflow {
             Examples:
                 # Build RDP and GTDB only, no classifiers:
                 nextflow run main.nf --pipeline_type ssu \\
-                    --ssu.databases 'rdp,gtdb' \\
+                    --ssu.databases rdp,gtdb \\
                     --build_full_classifier false \\
                     --build_amplicon_classifier false \\
                     -profile local,conda
 
                 # Build all databases with default amplicon classifiers:
                 nextflow run main.nf --pipeline_type ssu \\
-                    --ssu.databases 'silva,rdp,gtdb' \\
+                    --ssu.databases silva,rdp,gtdb \\
+                    --build_amplicon_classifier true \\
+                    --build_full_classifier false \\
                     -profile local,conda
 
                 # To change primer pairs, edit conf/ssu.config directly
+            
+            Documentation:
+                https://github.com/mikerobeson/nf-refdb-amplicon/blob/main/docs/ssu_README.md
+
             ===================================================================
             """.stripIndent()
         exit 0
@@ -266,6 +271,10 @@ workflow {
                         --ess.iteration_schedule "[(0.7, 2), (0.8, 1)]" \\
                         --qiime_conda_env /path/to/rachis-qiime2-2026.10 \\
                         -profile local,conda
+
+            Documentation:
+                https://github.com/mikerobeson/nf-refdb-amplicon/blob/main/docs/ess_README.md
+
             ===================================================================
             """.stripIndent()
         exit 0
@@ -302,7 +311,6 @@ workflow {
             --max_time              Max time per process [default: ${params.max_time}]
 
         Profiles (combine executor + engine):
-            -profile local,docker       Run locally with Docker (recommended for macOS)
             -profile local,conda        Run locally with Conda
             -profile cluster,conda      Submit to SLURM HPC with Conda
 
@@ -320,6 +328,7 @@ workflow {
 
         Documentation:
             https://github.com/mikerobeson/nf-refdb-amplicon
+            
         ===================================================================
         """.stripIndent()
     exit 0
