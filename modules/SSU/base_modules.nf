@@ -153,7 +153,7 @@ process CULL {
 process TRAIN_CLASSIFIER {
 
     tag "${db} ${amp_reg}"
-    label 'train_classifier'
+    label 'train_classifier_ssu'
 
     input:
     tuple val(db), val(amp_reg), path(seqs)

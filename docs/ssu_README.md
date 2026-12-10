@@ -97,7 +97,7 @@ Useful for a first pass, when only the curated sequences and taxonomy are needed
 ```bash
 nextflow run main.nf \
     --pipeline_type ssu \
-    --ssu_databases rdp \
+    --ssu.databases rdp \
     --build_full_classifier false \
     --build_amplicon_classifier false \
     -profile local,conda
@@ -122,7 +122,7 @@ nextflow run main.nf \
 
 
 ### Primer pairs
-Amplicon extraction is driven by `params.primer_pairs` in `conf/ssu.config`. Because the value is a list of lists, it cannot be overridden from the command line; hence, edit the config file directly.
+Amplicon extraction is driven by `params.primer_pairs` in `conf/ssu.config`. Because the value is a list of lists, it cannot be overridden from the command line; hence, edit the config file directly. For example, if you only want to generate ampicon classifiers for `515F806R` you would specify as follow:
 
 ```groovy
 primer_pairs = [
