@@ -76,7 +76,7 @@ Building all three databases with both full-length and amplicon classifiers, usi
 ```bash
 nextflow run main.nf \
     --pipeline_type ssu \
-    --ssu.databases 'silva,rdp,gtdb' \
+    --ssu.databases silva,rdp,gtdb \
     --qiime_conda_env /path/to/rachis-qiime2-2026.10 \
     -profile local,conda
 ```
@@ -87,7 +87,7 @@ Pass a comma-separated list. Quote it so the shell does not split on the comma:
 ```bash
 nextflow run main.nf \
     --pipeline_type ssu \
-    --ssu.databases 'rdp,gtdb' \
+    --ssu.databases rdp,gtdb \
     -profile local,conda
 ```
 

@@ -9,7 +9,7 @@
 process ESS_GET_UNITE_DATA {
 
     tag "Downloading UNITE ${params.unite?.version ?: '2025-02-19'}"
-    label 'process_long'
+    label 'ess_process_long'
 
     publishDir "${params.outdir}/ess/downloaded_data", mode: params.publish_dir_mode
 

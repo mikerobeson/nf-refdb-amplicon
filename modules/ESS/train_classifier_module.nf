@@ -10,7 +10,7 @@
 process ESS_TRAIN_CLASSIFIER {
 
      tag "Train ESS classifier"
-     label 'train_classifier_ess'
+     label 'ess_train_classifier'
 
      publishDir "${params.outdir}/ess/classifier", mode: params.publish_dir_mode
 

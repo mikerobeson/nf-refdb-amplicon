@@ -7,7 +7,7 @@
  */
 
 process ESS_GET_MIDORI2_DATA {
-    label 'process_low'
+    label 'ess_process_low'
     tag "Downloading from MIDORI2"
     conda params.qiime_conda_env
 

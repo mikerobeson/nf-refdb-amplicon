@@ -9,7 +9,7 @@
 process ESS_GET_NCBI_DATA {
 
     tag "Downloading from NCBI"
-    label 'process_long'
+    label 'ess_process_long'
 
     publishDir "${params.outdir}/ess/downloaded_data", mode: params.publish_dir_mode
 
