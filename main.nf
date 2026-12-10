@@ -97,6 +97,7 @@ workflow {
                                               515F806R  : GTGYCAGCMGCCGCGGTAA  / GGACTACNVGGGTWTCTAAT
                                               515F926R  : GTGYCAGCMGCCGCGGTAA  / CCGYCAATTYMTTTRAGTTT
                                               515F944R  : GTGCCAGCMGCCGCGGTAA  / GAATTAAACCACATGCTC
+                                              799F1115R : AACMGGATTAGATACCCKG  / AGGGTTGCGCTCGTTG
                                               939F1378R : GAATTGACGGGGGCCCGCACAAG / CGGTGTGTACAAGGCCCGGGAACG
 
             SILVA Parameters:
@@ -124,7 +125,7 @@ workflow {
                     --build_amplicon_classifier false \\
                     -profile local,conda
 
-                # Build all databases with default amplicon classifier (515F806R):
+                # Build all databases with default amplicon classifiers:
                 nextflow run main.nf --pipeline_type ssu \\
                     --ssu.databases 'silva,rdp,gtdb' \\
                     -profile local,conda
